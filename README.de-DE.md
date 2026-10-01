@@ -40,6 +40,8 @@ Das Repository wird mit einem persönlichen und einem Microsoft-Remote gepflegt.
 
 Der Helfer erstellt keine Commits und stoppt bei uncommitteten Änderungen. Scheitert der persönliche Push, wird abgebrochen. Ein später nicht mehr erreichbarer Microsoft-Remote erzeugt nur eine Warnung, nachdem die persönliche Kopie gesichert wurde.
 
+Beide GitHub-Konten müssen zuvor mit GitHub CLI angemeldet sein (`gh auth login`). Der Helfer aktiviert für jeden Remote das passende Konto und lässt nach Abschluss das persönliche Konto aktiv.
+
 ## Aktuelles Projekt
 
 Das erste vollständige Thema ist [Windows PITR](windows/pitr/): eine ausdrücklich nicht unterstützte Lab-Untersuchung zur lokalen Konfiguration von Point-in-Time Restore ohne verfügbares MDM, passende WMI-Bridge-Klasse oder unterstützten WCD-Katalogknoten.

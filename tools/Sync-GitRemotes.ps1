@@ -13,6 +13,12 @@ Branch to push. Defaults to the currently checked-out branch.
 .PARAMETER LogPath
 CMTrace-compatible log path. Defaults to the current user's temporary directory.
 
+.PARAMETER PersonalAccount
+GitHub CLI account used for the personal origin.
+
+.PARAMETER MicrosoftAccount
+GitHub CLI account used for the Microsoft mirror.
+
 .EXAMPLE
 .\tools\Sync-GitRemotes.ps1
 
@@ -26,7 +32,13 @@ param(
     [string] $Branch,
 
     [Parameter()]
-    [string] $LogPath = (Join-Path $env:TEMP 'EndpointEngineeringLab-GitSync.log')
+    [string] $LogPath = (Join-Path $env:TEMP 'EndpointEngineeringLab-GitSync.log'),
+
+    [Parameter()]
+    [string] $PersonalAccount = 'ckweb1',
+
+    [Parameter()]
+    [string] $MicrosoftAccount = 'chkielho_microsoft'
 )
 
 $ErrorActionPreference = 'Stop'
@@ -87,6 +99,25 @@ function Invoke-Git {
     }
 }
 
+function Set-GitHubAccount {
+    param(
+        [Parameter(Mandatory)]
+        [string] $Account
+    )
+
+    if (-not (Get-Command -Name gh -ErrorAction SilentlyContinue)) {
+        return
+    }
+
+    $output = & gh auth switch --hostname github.com --user $Account 2>&1
+    if ($LASTEXITCODE -ne 0) {
+        $message = ($output | ForEach-Object { $_.ToString() }) -join ' '
+        throw "Unable to activate GitHub account '$Account': $message"
+    }
+
+    Write-CMTraceLog -Message "Activated GitHub account '$Account'."
+}
+
 Write-CMTraceLog -Message 'Starting dual-remote synchronization.'
 
 $status = Invoke-Git -ArgumentList @('status', '--porcelain')
@@ -111,6 +142,7 @@ $personalPushed = $false
 $microsoftPushed = $false
 
 if ($PSCmdlet.ShouldProcess("origin/$Branch", 'Push personal GitHub remote')) {
+    Set-GitHubAccount -Account $PersonalAccount
     $personalResult = Invoke-Git -ArgumentList @('push', 'origin', "HEAD:refs/heads/$Branch")
     $personalPushed = $true
     Write-CMTraceLog -Message "Personal push succeeded: $($personalResult.Output)"
@@ -118,13 +150,21 @@ if ($PSCmdlet.ShouldProcess("origin/$Branch", 'Push personal GitHub remote')) {
 
 if ('microsoft' -in $remoteNames) {
     if ($PSCmdlet.ShouldProcess("microsoft/$Branch", 'Push Microsoft GitHub mirror')) {
-        $microsoftResult = Invoke-Git -ArgumentList @('push', 'microsoft', "HEAD:refs/heads/$Branch") -AllowFailure
-        if ($microsoftResult.ExitCode -eq 0) {
-            $microsoftPushed = $true
-            Write-CMTraceLog -Message "Microsoft mirror push succeeded: $($microsoftResult.Output)"
-        } else {
-            Write-CMTraceLog -Message "Microsoft mirror push failed: $($microsoftResult.Output)" -Severity 2
-            Write-Warning 'Personal push succeeded, but the Microsoft mirror could not be updated.'
+        try {
+            Set-GitHubAccount -Account $MicrosoftAccount
+            $microsoftResult = Invoke-Git -ArgumentList @('push', 'microsoft', "HEAD:refs/heads/$Branch") -AllowFailure
+            if ($microsoftResult.ExitCode -eq 0) {
+                $microsoftPushed = $true
+                Write-CMTraceLog -Message "Microsoft mirror push succeeded: $($microsoftResult.Output)"
+            } else {
+                Write-CMTraceLog -Message "Microsoft mirror push failed: $($microsoftResult.Output)" -Severity 2
+                Write-Warning 'Personal push succeeded, but the Microsoft mirror could not be updated.'
+            }
+        } catch {
+            Write-CMTraceLog -Message "Microsoft mirror authentication failed: $($_.Exception.Message)" -Severity 2
+            Write-Warning 'Personal push succeeded, but the Microsoft GitHub account could not be activated.'
+        } finally {
+            Set-GitHubAccount -Account $PersonalAccount
         }
     }
 } else {

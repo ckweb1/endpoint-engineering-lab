@@ -67,6 +67,8 @@ The repository is maintained with separate personal and Microsoft remotes. The p
 
 The helper never creates commits and refuses to run with uncommitted changes. A failed personal push stops synchronization; a failed Microsoft push becomes a warning after the personal copy is safe.
 
+Both GitHub accounts must already be authenticated with GitHub CLI (`gh auth login`). The helper activates the account matching each remote and leaves the personal account active when synchronization completes.
+
 ## Current Project
 
 The first complete topic is [Windows PITR](windows/pitr/), an unsupported lab investigation into configuring Point-in-Time Restore without an available MDM, WMI Bridge class, or Windows Configuration Designer catalog node.
