@@ -30,6 +30,16 @@ Weitere Details stehen in [LOCALIZATION.md](LOCALIZATION.md).
 
 Das Repository wird mit einem persönlichen und einem Microsoft-Remote gepflegt. Das persönliche Repository ist die langfristige Quelle; das private Microsoft-Repository dient als zusätzlicher Spiegel. Der Sync-Helfer pusht zuerst zum persönlichen Remote.
 
+```powershell
+# Beide Pushes vorab anzeigen
+.\tools\Sync-GitRemotes.ps1 -WhatIf
+
+# Sauberen aktuellen Branch zuerst persönlich, dann zu Microsoft pushen
+.\tools\Sync-GitRemotes.ps1
+```
+
+Der Helfer erstellt keine Commits und stoppt bei uncommitteten Änderungen. Scheitert der persönliche Push, wird abgebrochen. Ein später nicht mehr erreichbarer Microsoft-Remote erzeugt nur eine Warnung, nachdem die persönliche Kopie gesichert wurde.
+
 ## Aktuelles Projekt
 
 Das erste vollständige Thema ist [Windows PITR](windows/pitr/): eine ausdrücklich nicht unterstützte Lab-Untersuchung zur lokalen Konfiguration von Point-in-Time Restore ohne verfügbares MDM, passende WMI-Bridge-Klasse oder unterstützten WCD-Katalogknoten.

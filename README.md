@@ -57,6 +57,16 @@ Every executable topic should provide:
 
 The repository is maintained with separate personal and Microsoft remotes. The personal remote is the long-term source of record; the Microsoft remote is an additional private mirror. The local sync helper pushes personal first so loss of organizational access cannot prevent preservation of the latest work.
 
+```powershell
+# Preview both pushes
+.\tools\Sync-GitRemotes.ps1 -WhatIf
+
+# Push the current clean branch to personal first, then Microsoft
+.\tools\Sync-GitRemotes.ps1
+```
+
+The helper never creates commits and refuses to run with uncommitted changes. A failed personal push stops synchronization; a failed Microsoft push becomes a warning after the personal copy is safe.
+
 ## Current Project
 
 The first complete topic is [Windows PITR](windows/pitr/), an unsupported lab investigation into configuring Point-in-Time Restore without an available MDM, WMI Bridge class, or Windows Configuration Designer catalog node.
