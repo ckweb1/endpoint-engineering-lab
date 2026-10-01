@@ -42,6 +42,10 @@ Der Helfer erstellt keine Commits und stoppt bei uncommitteten Änderungen. Sche
 
 Beide GitHub-Konten müssen zuvor mit GitHub CLI angemeldet sein (`gh auth login`). Der Helfer aktiviert für jeden Remote das passende Konto und lässt nach Abschluss das persönliche Konto aktiv.
 
+## Von einem anderen Rechner arbeiten
+
+Die Anleitung [Skripte von einem anderen Rechner übernehmen](docs/de-DE/import-from-private-computer.md) beschreibt die sichere Bewertung und Ablage älterer Skripte. Nach dem Hinzufügen des Altbestands als weiteren VS-Code-Workspace-Ordner wird zuerst **Assess Private Scripts** aus der Copilot-Prompt-Liste ausgeführt.
+
 ## Aktuelles Projekt
 
 Das erste vollständige Thema ist [Windows PITR](windows/pitr/): eine ausdrücklich nicht unterstützte Lab-Untersuchung zur lokalen Konfiguration von Point-in-Time Restore ohne verfügbares MDM, passende WMI-Bridge-Klasse oder unterstützten WCD-Katalogknoten.

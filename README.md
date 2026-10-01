@@ -69,6 +69,10 @@ The helper never creates commits and refuses to run with uncommitted changes. A 
 
 Both GitHub accounts must already be authenticated with GitHub CLI (`gh auth login`). The helper activates the account matching each remote and leaves the personal account active when synchronization completes.
 
+## Working From Another Computer
+
+Use [Import Scripts From Another Computer](docs/en-US/import-from-private-computer.md) to assess and preserve legacy scripts safely. After adding the legacy folder as an additional VS Code workspace folder, run **Assess Private Scripts** from the Copilot prompt list before copying any files.
+
 ## Current Project
 
 The first complete topic is [Windows PITR](windows/pitr/), an unsupported lab investigation into configuring Point-in-Time Restore without an available MDM, WMI Bridge class, or Windows Configuration Designer catalog node.

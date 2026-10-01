@@ -9,5 +9,6 @@
 - Added placeholders and scope definitions for Intune Remediations and Windows 365.
 - Defined personal-first dual-remote synchronization.
 - Added repository-wide Copilot instructions for safely importing and publishing material from other computers.
+- Added a reusable Copilot assessment prompt and bilingual private-computer import guide.
 
 Topic-specific release history remains with each project, for example [Windows PITR](windows/pitr/CHANGELOG.md).
