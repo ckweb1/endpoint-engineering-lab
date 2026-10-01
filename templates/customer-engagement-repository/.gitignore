@@ -1,0 +1,41 @@
+# Secrets and certificates
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+*.pfx
+*.p12
+*.cer
+*.token
+*secret*
+
+# Customer and environment exports
+exports/
+backups/
+customer-data/
+*.clixml
+*.csv
+*.har
+*.log
+*.etl
+*.evtx
+*.dmp
+
+# Generated output
+artifacts/
+output/
+TestResults/
+coverage/
+*.ppkg
+*.intunewin
+
+# Local tooling
+.vscode/
+.idea/
+*.code-workspace
+
+# Operating system files
+Thumbs.db
+Desktop.ini
+.DS_Store

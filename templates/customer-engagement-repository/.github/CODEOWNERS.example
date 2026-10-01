@@ -1,0 +1,7 @@
+# Replace with a customer-controlled GitHub team, verify access, then rename
+# this file to CODEOWNERS.
+* @CUSTOMER-ORGANIZATION/CUSTOMER-TEAM
+
+# Add narrower ownership rules only when responsibilities genuinely differ.
+# /deployment/ @CUSTOMER-ORGANIZATION/PLATFORM-OPERATIONS
+# /configuration/ @CUSTOMER-ORGANIZATION/SECURITY-ENGINEERING

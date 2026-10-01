@@ -16,6 +16,7 @@ English is the canonical documentation language. Maintained translations use loc
 | Windows | [Windows 365](windows/windows-365/) | Structure prepared |
 | macOS | [Intune Remediations](macos/intune/remediations/) | Structure prepared |
 | Shared | [Cross-platform material](shared/) | Structure prepared |
+| Templates | [Customer-owned engagement repository](templates/customer-engagement-repository/) | Ready for adaptation |
 
 ## Repository Model
 

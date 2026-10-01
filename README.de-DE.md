@@ -16,6 +16,7 @@ Die kanonische Dokumentationssprache ist Englisch. Gepflegte Übersetzungen verw
 | Windows | [Windows 365](windows/windows-365/) | Struktur vorbereitet |
 | macOS | [Intune Remediations](macos/intune/remediations/) | Struktur vorbereitet |
 | Gemeinsam | [Plattformübergreifende Inhalte](shared/) | Struktur vorbereitet |
+| Vorlagen | [Kundeneigenes Projekt-Repository](templates/customer-engagement-repository/) | Zur Anpassung bereit |
 
 ## Sprachmodell
 

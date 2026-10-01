@@ -1,0 +1,8 @@
+{
+  "environmentName": "example",
+  "serviceEndpoint": "https://service.example.invalid",
+  "logLevel": "Information",
+  "features": {
+    "exampleFeature": false
+  }
+}
