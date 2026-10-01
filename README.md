@@ -12,7 +12,7 @@ English is the canonical documentation language. Maintained translations use loc
 | Platform | Area | Status |
 |---|---|---|
 | Windows | [Point-in-Time Restore](windows/pitr/) | Active lab investigation |
-| Windows | [Intune Remediations](windows/intune/remediations/) | Structure prepared |
+| Windows | [Intune Remediations](windows/intune/remediations/) | Active; first validated package available |
 | Windows | [Windows 365](windows/windows-365/) | Structure prepared |
 | macOS | [Intune Remediations](macos/intune/remediations/) | Structure prepared |
 | Shared | [Cross-platform material](shared/) | Structure prepared |
@@ -74,9 +74,11 @@ Both GitHub accounts must already be authenticated with GitHub CLI (`gh auth log
 
 Use [Import Scripts From Another Computer](docs/en-US/import-from-private-computer.md) to assess and preserve legacy scripts safely. After adding the legacy folder as an additional VS Code workspace folder, run **Assess Private Scripts** from the Copilot prompt list before copying any files.
 
-## Current Project
+## Current Projects
 
 The first complete topic is [Windows PITR](windows/pitr/), an unsupported lab investigation into configuring Point-in-Time Restore without an available MDM, WMI Bridge class, or Windows Configuration Designer catalog node.
+
+[Prefer IPv4 over IPv6](windows/intune/remediations/prefer-ipv4-over-ipv6/) is the first production-oriented Intune Remediations package. It implements the documented Windows prefix-policy preference with non-invasive tests and explicit restart and rollback guidance.
 
 ## Support
 

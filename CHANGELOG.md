@@ -11,5 +11,6 @@
 - Added repository-wide Copilot instructions for safely importing and publishing material from other computers.
 - Added a reusable Copilot assessment prompt and bilingual private-computer import guide.
 - Added a customer-owned private engagement repository template with security, setup, testing, deployment, and handover guidance.
+- Added a tested Intune Remediations package that configures Windows to prefer IPv4 over IPv6 without disabling IPv6.
 
 Topic-specific release history remains with each project, for example [Windows PITR](windows/pitr/CHANGELOG.md).

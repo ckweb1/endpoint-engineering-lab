@@ -17,6 +17,7 @@ Run before submitting a change:
 
 ```powershell
 Invoke-Pester .\windows\pitr\tests\Set-PITR-LocalHack.Tests.ps1 -Output Detailed
+Invoke-Pester .\windows\intune\remediations\prefer-ipv4-over-ipv6\tests -Output Detailed
 ```
 
 All tests must pass without elevation and without changing the host PITR state.

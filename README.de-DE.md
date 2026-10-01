@@ -12,7 +12,7 @@ Die kanonische Dokumentationssprache ist Englisch. Gepflegte Übersetzungen verw
 | Plattform | Bereich | Status |
 |---|---|---|
 | Windows | [Point-in-Time Restore](windows/pitr/) | Aktive Lab-Untersuchung |
-| Windows | [Intune Remediations](windows/intune/remediations/) | Struktur vorbereitet |
+| Windows | [Intune Remediations](windows/intune/remediations/) | Aktiv; erstes validiertes Paket verfügbar |
 | Windows | [Windows 365](windows/windows-365/) | Struktur vorbereitet |
 | macOS | [Intune Remediations](macos/intune/remediations/) | Struktur vorbereitet |
 | Gemeinsam | [Plattformübergreifende Inhalte](shared/) | Struktur vorbereitet |
@@ -47,8 +47,10 @@ Beide GitHub-Konten müssen zuvor mit GitHub CLI angemeldet sein (`gh auth login
 
 Die Anleitung [Skripte von einem anderen Rechner übernehmen](docs/de-DE/import-from-private-computer.md) beschreibt die sichere Bewertung und Ablage älterer Skripte. Nach dem Hinzufügen des Altbestands als weiteren VS-Code-Workspace-Ordner wird zuerst **Assess Private Scripts** aus der Copilot-Prompt-Liste ausgeführt.
 
-## Aktuelles Projekt
+## Aktuelle Projekte
 
 Das erste vollständige Thema ist [Windows PITR](windows/pitr/): eine ausdrücklich nicht unterstützte Lab-Untersuchung zur lokalen Konfiguration von Point-in-Time Restore ohne verfügbares MDM, passende WMI-Bridge-Klasse oder unterstützten WCD-Katalogknoten.
+
+[IPv4 gegenüber IPv6 bevorzugen](windows/intune/remediations/prefer-ipv4-over-ipv6/) ist das erste produktionsorientierte Intune-Remediations-Paket. Es implementiert die dokumentierte Windows-Präfixrichtlinie mit nicht invasiven Tests sowie ausdrücklichen Neustart- und Rollback-Hinweisen.
 
 Diese Übersetzung basiert auf dem englischen Root-README vom 1. Oktober 2026.

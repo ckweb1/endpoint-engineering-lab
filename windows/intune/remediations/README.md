@@ -22,4 +22,8 @@ remediation-name/
 - Tests mock device state and never modify the test host.
 - The README documents Intune execution context, architecture, timeout, dependencies, and rollback.
 
-No sample package is added until a real scenario is implemented and tested.
+## Packages
+
+| Package | Purpose | Tests |
+|---|---|---:|
+| [Prefer IPv4 over IPv6](prefer-ipv4-over-ipv6/) | Enforces the documented `DisabledComponents` value `0x20` without disabling IPv6 | 15 |
