@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>PITR Blog Diagrams</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 48px; background: #dfe3e6; color: #17202a; font-family: "Segoe UI", sans-serif; }
+  .figure { width: 1200px; height: 675px; margin: 0 0 48px; padding: 54px 64px 48px; background: #f8f7f4; border-top: 10px solid #0078d4; overflow: hidden; position: relative; }
+  h1 { margin: 0; font-family: Georgia, serif; font-size: 42px; line-height: 1.08; font-weight: 700; letter-spacing: 0; }
+  .subtitle { margin: 12px 0 34px; color: #56616b; font-size: 20px; }
+  .flow { display: grid; align-items: center; gap: 12px; }
+  .flow-one { grid-template-columns: 200px 48px 160px 48px 210px 48px 190px; }
+  .node { min-height: 106px; padding: 18px 16px; display: flex; flex-direction: column; justify-content: center; border: 2px solid #17202a; background: #fff; }
+  .node strong { font-size: 22px; line-height: 1.15; }
+  .node span { margin-top: 7px; color: #5d6872; font-size: 15px; line-height: 1.25; }
+  .managed { border-color: #0078d4; border-top-width: 8px; }
+  .adapter { border-color: #986f0b; border-style: dashed; background: #fff8df; }
+  .engine { border-color: #107c10; border-top-width: 8px; }
+  .arrow { color: #34495e; text-align: center; font-size: 43px; line-height: 1; }
+  .local-path { margin-top: 30px; display: grid; grid-template-columns: 200px 48px 160px 48px 210px; gap: 12px; align-items: center; }
+  .local-path .join { color: #0078d4; text-align: center; font-size: 17px; font-weight: 700; }
+  .note { position: absolute; left: 64px; right: 64px; bottom: 38px; display: flex; justify-content: space-between; align-items: center; border-top: 1px solid #b9c0c5; padding-top: 15px; color: #4d5962; font-size: 16px; }
+  .tag { padding: 6px 10px; border: 1px solid #986f0b; background: #fff8df; color: #6d5008; font-weight: 600; }
+  .sources { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; margin-bottom: 22px; }
+  .source { min-height: 72px; padding: 11px 8px; border-bottom: 5px solid #7a7f85; background: #fff; text-align: center; font-size: 20px; font-weight: 700; }
+  .source small { display: block; margin-top: 5px; color: #66717a; font-size: 13px; font-weight: 400; }
+  .source.csp { border-color: #0078d4; }
+  .source.ux { border-color: #986f0b; }
+  .down { height: 31px; text-align: center; color: #34495e; font-size: 34px; line-height: 25px; }
+  .pipeline { display: grid; grid-template-columns: 265px 52px 225px 52px 185px; gap: 12px; align-items: center; }
+  .branch { margin-top: 25px; display: grid; grid-template-columns: 265px 52px 225px 52px 185px; gap: 12px; align-items: start; }
+  .branch .ui { grid-column: 1; border-color: #986f0b; }
+  .branch .task-note { grid-column: 3; text-align: center; color: #56616b; font-size: 15px; padding-top: 18px; }
+  .branch .vss { grid-column: 5; border-color: #107c10; }
+  .small-node { min-height: 82px; }
+</style>
+</head>
+<body>
+<section class="figure" id="architecture">
+  <h1>Ein CSP ist nicht automatisch lokal erreichbar</h1>
+  <p class="subtitle">MDM und WMI Bridge sind unterschiedliche Zugangswege zur gleichen Windows-Komponente.</p>
+  <div class="flow flow-one">
+    <div class="node managed"><strong>MDM-Dienst</strong><span>unterstützter Managementkanal</span></div>
+    <div class="arrow">&#8594;</div>
+    <div class="node managed"><strong>OMA-DM</strong><span>Policy-Transport</span></div>
+    <div class="arrow">&#8594;</div>
+    <div class="node managed"><strong>Recovery CSP</strong><span>PointInTimeRestore</span></div>
+    <div class="arrow">&#8594;</div>
+    <div class="node engine"><strong>Windows PITR</strong><span>lokale Implementierung</span></div>
+  </div>
+  <div class="local-path">
+    <div class="node"><strong>PowerShell / WMI</strong><span>lokaler Aufruf</span></div>
+    <div class="arrow">&#8594;</div>
+    <div class="node adapter"><strong>WMI Bridge</strong><span>optionaler Adapter</span></div>
+    <div class="arrow">&#8599;</div>
+    <div class="join">nur für registrierte Mappings</div>
+  </div>
+  <div class="note">
+    <span>Im Lab fehlte die PITR-WMI-Klasse, obwohl der Recovery CSP vorhanden war.</span>
+    <span class="tag">Beobachtung: Buildfamilie 26100</span>
+  </div>
+</section>
+
+<section class="figure" id="pipeline">
+  <h1>Das beobachtete PITR-Konfigurationsmodell</h1>
+  <p class="subtitle">Priorisierte Quellen liefern Werte; der vorhandene Microsoft-Task übernimmt die Folgeaktionen.</p>
+  <div class="sources">
+    <div class="source">_Default<small>Fallback</small></div>
+    <div class="source">_DISM<small>Servicing</small></div>
+    <div class="source">_GPO<small>intern berücksichtigt</small></div>
+    <div class="source csp">_CSP<small>managed, validiert</small></div>
+    <div class="source ux">_UX<small>lokal, validiert</small></div>
+  </div>
+  <div class="down">&#8595;</div>
+  <div class="pipeline">
+    <div class="node managed small-node"><strong>PITR Settings</strong><span>priorisierte Registry-Werte</span></div>
+    <div class="arrow">&#8594;</div>
+    <div class="node engine small-node"><strong>PITRTask</strong><span>Microsoft COM-Handler</span></div>
+    <div class="arrow">&#8594;</div>
+    <div class="node engine small-node"><strong>VSS</strong><span>Limit und Snapshot</span></div>
+  </div>
+  <div class="branch">
+    <div class="node ui small-node"><strong>Settings UI</strong><span>Managed-Hinweis bei _CSP</span></div>
+    <div></div>
+    <div class="task-note">Task liest die Werte und plant seine nächste Ausführung.</div>
+    <div></div>
+    <div class="node vss small-node"><strong>Zeitplan</strong><span>nächster PITR-Lauf</span></div>
+  </div>
+  <div class="note">
+    <span>Validiert wurden _CSP und _UX. Andere Quellen bleiben interne Hinweise, keine Schnittstellenzusage.</span>
+    <span class="tag">LAB / UNSUPPORTED</span>
+  </div>
+</section>
+</body>
+</html>

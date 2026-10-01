@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  SPECULATIVE / UNVERIFIED TEMPLATE
+  ==================================
+  This customizations.xml block is NOT confirmed to work today.
+
+  Empirically verified (2026-09-09) against the currently installed ADK
+  10.1.28000.1 (November 2025 release - the latest publicly available ADK
+  as of this date; no separate 26H2 ADK exists yet):
+
+    - Microsoft-Common-Provisioning.dat  -> no "Recovery" top-level node
+    - Microsoft-Desktop-Provisioning.dat -> no "Recovery" top-level node
+
+  This means Windows Configuration Designer (WCD) currently has NO
+  registered schema entry for the Recovery CSP / PointInTimeRestore node.
+  As a direct consequence:
+
+    1. WCD's "Available customizations" pane cannot show or validate this
+       setting today.
+    2. Even if this XML is hand-crafted (as below, by analogy to the
+       Accounts/Azure/Authority + BPRT pattern used for AAD bulk enrollment),
+       there is no confirmation that:
+         a) WCD would accept/import/export it without a matching catalog
+            entry, or
+         b) the on-device provisioning runtime (which also relies on a
+            CSP-side "provisioning-capable" registration, separate from
+            plain MDM scope) would actually process it and call through to
+            the Recovery CSP.
+
+  The documented, supported management surface today remains the Recovery
+  CSP via MDM (Intune Custom OMA-URI), NOT provisioning packages:
+
+    ./Device/Vendor/MSFT/Recovery/PointInTimeRestore/EnablePointInTimeRestore
+    ./Device/Vendor/MSFT/Recovery/PointInTimeRestore/SetMaxDiskUsage
+    ./Device/Vendor/MSFT/Recovery/PointInTimeRestore/SetRestorePointFrequency
+    ./Device/Vendor/MSFT/Recovery/PointInTimeRestore/SetRestorePointRetention
+
+  Keep this file as a ready-to-test skeleton. Re-run the catalog probe
+  against future ADK releases (especially once Windows 11 26H2 ships) to
+  check whether Recovery/PointInTimeRestore has been added to
+  Microsoft-Common-Provisioning.dat or Microsoft-Desktop-Provisioning.dat.
+  If/when it appears, this structure is the expected starting point, based
+  on how other Recovery-adjacent / Accounts-adjacent CSPs are represented
+  in customizations.xml (element nesting mirrors the CSP path segments,
+  omitting the "./Vendor/MSFT/" prefix).
+
+  DISCLAIMER: Provided as-is, no warranty, not supported. Test only in an
+  isolated lab environment. Do not deploy to production devices.
+-->
+<WindowsCustomizations>
+  <PackageConfig xmlns="urn:schemas-Microsoft-com:Windows-ICD-Package-Config.v1.0">
+    <ID>{$((New-Guid).Guid)}</ID>
+    <Name>PITR-ProvisioningPackage-Speculative</Name>
+    <Version>1.0</Version>
+    <OwnerType>ITAdmin</OwnerType>
+    <Rank>0</Rank>
+    <Notes>Speculative/untested template - Recovery/PointInTimeRestore node not present in ADK 10.1.28000.1 (Nov 2025) provisioning catalogs as of 2026-09-09.</Notes>
+  </PackageConfig>
+  <Settings xmlns="urn:schemas-microsoft-com:windows-provisioning">
+    <Customizations>
+      <Common>
+        <!--
+          Speculative node - by analogy to how Accounts/Azure/{Authority,BPRT}
+          map to ./Vendor/MSFT/Accounts/Azure/{Authority,BPRT}.
+          Recovery/PointInTimeRestore/* would map to:
+          ./Vendor/MSFT/Recovery/PointInTimeRestore/*
+        -->
+        <Recovery>
+          <PointInTimeRestore>
+            <EnablePointInTimeRestore>true</EnablePointInTimeRestore>
+            <SetMaxDiskUsage>10240</SetMaxDiskUsage>
+            <SetRestorePointFrequency>1440</SetRestorePointFrequency>
+            <SetRestorePointRetention>4320</SetRestorePointRetention>
+          </PointInTimeRestore>
+        </Recovery>
+      </Common>
+    </Customizations>
+  </Settings>
+</WindowsCustomizations>

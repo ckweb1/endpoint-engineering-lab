@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<WindowsCustomizations>
+  <PackageConfig xmlns="urn:schemas-Microsoft-com:Windows-ICD-Package-Config.v1.0">
+    <ID>{822ae30e-55a2-408f-b6ee-31c5bbd6ac52}</ID>
+    <Name>PITR-PointInTimeRestore</Name>
+    <Version>1.0</Version>
+    <OwnerType>ITAdmin</OwnerType>
+    <Rank>0</Rank>
+    <Notes></Notes>
+  </PackageConfig>
+  <Settings xmlns="urn:schemas-microsoft-com:windows-provisioning">
+    <Customizations>
+      <Common>
+        <Recovery>
+          <PointInTimeRestore>
+            <EnablePointInTimeRestore>true</EnablePointInTimeRestore>
+            <SetMaxDiskUsage>10240</SetMaxDiskUsage>
+            <SetRestorePointFrequency>1440</SetRestorePointFrequency>
+            <SetRestorePointRetention>4320</SetRestorePointRetention>
+          </PointInTimeRestore>
+        </Recovery>
+      </Common>
+    </Customizations>
+  </Settings>
+</WindowsCustomizations>

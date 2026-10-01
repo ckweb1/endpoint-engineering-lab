@@ -1,0 +1,31 @@
+# PITR generated state and machine-specific artifacts
+*.clixml
+*.clixml.*
+*.log
+*.etl
+*.evtx
+*.dmp
+*.ppkg
+*.pfx
+*.cer
+*.token
+
+# Generated provisioning output
+PITR-PPKG/
+output/
+artifacts/
+TestResults/
+
+# PowerShell tooling
+.vscode/
+.idea/
+*.code-workspace
+
+# Operating system files
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# Preserve documentation assets
+!docs/assets/*.png
+!docs/assets/*.html
