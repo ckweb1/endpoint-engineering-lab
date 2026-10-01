@@ -1,5 +1,7 @@
 # Wenn der Managementkanal fehlt: Windows PITR im On-Premises-Lab untersucht
 
+> Deutsche Übersetzung und Langfassung von [`../en-US/investigation.md`](../en-US/investigation.md), zuletzt synchronisiert am 1. Oktober 2026. Die englische Fassung ist technisch maßgeblich.
+
 **Eine technische Spurensuche von einem dokumentierten CSP über gescheiterte Provisioning- und WMI-Versuche bis zu einem reversiblen PowerShell-Experiment.**
 
 > **Wichtiger Hinweis:** Dieser Artikel beschreibt ein technisches Experiment mit undokumentierten Windows-Interna. Das Verfahren ist nicht von Microsoft unterstützt, nicht für Produktionssysteme geeignet und kann sich mit jedem Windows-Update ändern. Registry-Änderungen, geplante Tasks und VSS-Schattenkopien können Speicherplatz belegen oder vorhandene Wiederherstellungspunkte beeinflussen. Alle Tests gehören auf entbehrliche Laborsysteme mit belastbarem Backup.

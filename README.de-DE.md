@@ -1,0 +1,37 @@
+# Endpoint Engineering Lab
+
+> [!CAUTION]
+> Experimentell und nicht unterstützt. Inhalte dieses Repositorys können undokumentiertes Plattformverhalten verwenden und sind ausschließlich für isolierte Laborsysteme vorgesehen, sofern ein Thema nicht ausdrücklich etwas anderes angibt.
+
+Eine plattformorientierte Sammlung von Endpoint-Engineering-Untersuchungen, Skripten, Tests und Dokumentation für Windows, Microsoft Intune, Windows 365 und macOS.
+
+Die kanonische Dokumentationssprache ist Englisch. Gepflegte Übersetzungen verwenden Sprachkennungen wie `README.de-DE.md` oder `docs/de-DE/`.
+
+## Bereiche
+
+| Plattform | Bereich | Status |
+|---|---|---|
+| Windows | [Point-in-Time Restore](windows/pitr/) | Aktive Lab-Untersuchung |
+| Windows | [Intune Remediations](windows/intune/remediations/) | Struktur vorbereitet |
+| Windows | [Windows 365](windows/windows-365/) | Struktur vorbereitet |
+| macOS | [Intune Remediations](macos/intune/remediations/) | Struktur vorbereitet |
+| Gemeinsam | [Plattformübergreifende Inhalte](shared/) | Struktur vorbereitet |
+
+## Sprachmodell
+
+- `README.md` und `docs/en-US/` sind maßgeblich.
+- `README.de-DE.md` und `docs/de-DE/` enthalten gepflegte deutsche Übersetzungen.
+- Code, Parameter, Logs und maschinenlesbare Ausgabe bleiben Englisch.
+- Benutzertexte in PowerShell können später über `Import-LocalizedData` und Ressourcen unter `en-US/*.psd1` sowie `de-DE/*.psd1` lokalisiert werden.
+
+Weitere Details stehen in [LOCALIZATION.md](LOCALIZATION.md).
+
+## Synchronisierung
+
+Das Repository wird mit einem persönlichen und einem Microsoft-Remote gepflegt. Das persönliche Repository ist die langfristige Quelle; das private Microsoft-Repository dient als zusätzlicher Spiegel. Der Sync-Helfer pusht zuerst zum persönlichen Remote.
+
+## Aktuelles Projekt
+
+Das erste vollständige Thema ist [Windows PITR](windows/pitr/): eine ausdrücklich nicht unterstützte Lab-Untersuchung zur lokalen Konfiguration von Point-in-Time Restore ohne verfügbares MDM, passende WMI-Bridge-Klasse oder unterstützten WCD-Katalogknoten.
+
+Diese Übersetzung basiert auf dem englischen Root-README vom 1. Oktober 2026.

@@ -1,9 +1,9 @@
-# Disclaimer
+# Repository Disclaimer
 
-The sample scripts are not supported under any Microsoft standard support program or service. The sample scripts are provided **AS IS** without warranty of any kind.
+Samples and documentation in this repository are provided **AS IS**, without warranty of any kind, and are not supported under any Microsoft standard support program or service unless a topic explicitly links to a supported product procedure.
 
-Microsoft and the authors disclaim all implied warranties including, without limitation, any implied warranties of merchantability or fitness for a particular purpose. The entire risk arising out of the use or performance of the sample scripts and documentation remains with the user.
+The repository contains lab investigations that may rely on undocumented behavior. Platform internals, management interfaces, APIs, registry schema, scheduled tasks, and service behavior may change without notice.
 
-This repository uses undocumented Windows implementation details. Registry schema, priority levels, internal APIs, scheduled tasks, and VSS behavior may change without notice. Running the scripts can create or remove VSS snapshots, consume disk space, or alter recovery behavior.
+Use experimental content only on isolated systems with a verified backup and recovery path. The user assumes all risk arising from use or performance of the scripts and documentation.
 
-Use only on isolated, disposable lab systems with a verified backup and recovery path. Nothing in this repository constitutes a supported product configuration, a support commitment, or a statement about future Microsoft functionality.
+Nothing in this repository constitutes a Microsoft support statement, product commitment, future-feature announcement, or roadmap.

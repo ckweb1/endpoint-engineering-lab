@@ -1,13 +1,13 @@
 # Contributing
 
-This repository documents an unsupported Windows lab experiment. Contributions must preserve that boundary.
+This repository contains endpoint engineering samples and unsupported lab investigations. Contributions must preserve each topic's support boundary.
 
 ## Requirements
 
 - Keep production and research artifacts separated.
 - Do not add tenant, customer, user, device, snapshot, or credential data.
 - Do not commit generated PPKGs, logs, or CLIXML baselines.
-- Preserve `SupportsShouldProcess`, rollback, and CMTrace behavior.
+- Preserve `SupportsShouldProcess`, rollback, and CMTrace behavior in Windows PowerShell projects.
 - Add or update Pester tests for every behavior change.
 - Do not invoke undocumented native interface methods without a separately reviewed safety design.
 
@@ -16,7 +16,7 @@ This repository documents an unsupported Windows lab experiment. Contributions m
 Run before submitting a change:
 
 ```powershell
-Invoke-Pester .\tests\Set-PITR-LocalHack.Tests.ps1 -Output Detailed
+Invoke-Pester .\windows\pitr\tests\Set-PITR-LocalHack.Tests.ps1 -Output Detailed
 ```
 
 All tests must pass without elevation and without changing the host PITR state.

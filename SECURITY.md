@@ -1,30 +1,27 @@
 # Security and Safety
 
-## Supported Scope
+## Scope
 
-This project is an unsupported lab experiment. It is not intended for production deployment.
+This repository contains endpoint engineering samples and unsupported lab investigations. Topic-specific security notes take precedence where they are more restrictive.
 
-## Before Running
+## Never Commit
 
-- Use a disposable Windows lab device.
-- Create and verify a separate system backup.
-- Inspect current VSS usage before changing storage limits.
-- Run `Query` before `Apply`.
-- Preserve the generated CLIXML baseline outside the repository.
-- Review the script and use `-WhatIf` where applicable.
+- credentials, tokens, certificates, or private keys,
+- tenant, customer, user, or device identifiers,
+- CLIXML state backups or exported production configuration,
+- logs, memory dumps, event logs, or generated provisioning packages,
+- screenshots containing environment-specific information.
 
-## Sensitive Artifacts
+## Executable Content
 
-Do not commit:
+Before running any script:
 
-- CLIXML baseline backups,
-- logs containing user, device, or snapshot identifiers,
-- generated PPKG files,
-- exported task XML from a real device,
-- credentials, tokens, tenant data, or environment-specific screenshots.
-
-The repository `.gitignore` excludes the common generated artifacts, but every commit must still be reviewed manually.
+- review the topic README and disclaimer,
+- validate the supported OS and management context,
+- use a disposable lab device for undocumented behavior,
+- run tests before state-changing commands,
+- preserve an independent backup and rollback path.
 
 ## Reporting
 
-For a security issue in the sample code, use a private repository issue or contact the repository owner directly. Do not include credentials, tokens, or customer data.
+Report security issues privately to the repository owner. Do not include secrets or customer data in issues, pull requests, or logs.

@@ -1,5 +1,7 @@
 # Windows Point-in-Time Restore ohne MDM? Eine Reise durch CSP, WMI, Registry und ein wenig Reverse Engineering
 
+> Deutsche Übersetzung und redaktionelle Fassung von [`../en-US/blog.md`](../en-US/blog.md), zuletzt synchronisiert am 1. Oktober 2026. Die englische Fassung ist technisch maßgeblich.
+
 Hallo, mein Name ist Christian Kielhorn.
 
 Manchmal beginnt eine technische Untersuchung mit einer eigentlich ganz einfachen Frage. In diesem Fall war es sinngemäß:
@@ -84,7 +86,7 @@ Ich fand keine.
 
 An dieser Stelle ist eine kleine Architekturabgrenzung wichtig. Ein CSP verwendet nicht die WMI Bridge. Die WMI Bridge ist lediglich ein möglicher lokaler Adapter auf ausgewählte CSP-Knoten.
 
-![Architekturdiagramm: MDM und WMI Bridge als unterschiedliche Zugangswege zum Recovery CSP](assets/01-csp-wmi-architecture.png)
+![Architekturdiagramm: MDM und WMI Bridge als unterschiedliche Zugangswege zum Recovery CSP](../assets/01-csp-wmi-architecture.png)
 
 Das bedeutet: Der Recovery CSP kann vollständig vorhanden und über MDM erreichbar sein, obwohl Windows lokal keine passende WMI-Bridge-Klasse bereitstellt.
 
@@ -256,7 +258,7 @@ Die Beobachtung des Tasks zeigte, dass er die PITR-Einstellungen liest, mit VSS 
 
 Damit entstand das eigentliche Modell:
 
-![Architekturdiagramm: PITR-Quellen, priorisierte Registry-Werte, PITRTask, VSS und Zeitplan](assets/02-pitr-configuration-model.png)
+![Architekturdiagramm: PITR-Quellen, priorisierte Registry-Werte, PITRTask, VSS und Zeitplan](../assets/02-pitr-configuration-model.png)
 
 Die Registry definiert die Konfiguration. Der Microsoft-Task setzt die notwendigen Folgeaktionen um.
 

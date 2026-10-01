@@ -1,98 +1,66 @@
-# Windows PITR Lab
+# Endpoint Engineering Lab
 
 > [!CAUTION]
-> Experimental and unsupported. This repository uses undocumented Windows implementation details and is intended only for isolated, disposable lab systems. Do not use it in production.
+> Experimental and unsupported. Content in this repository may use undocumented platform behavior and is intended only for isolated lab systems unless a topic explicitly states otherwise.
 
-A reversible PowerShell lab for investigating Windows Point-in-Time Restore (PITR) without an available MDM, WMI Bridge class, or Windows Configuration Designer catalog node.
+A platform-oriented collection of endpoint engineering investigations, scripts, tests, and documentation for Windows, Microsoft Intune, Windows 365, and macOS.
 
-![PITR configuration model](docs/assets/02-pitr-configuration-model.png)
+English is the canonical documentation language. Maintained translations use locale-qualified files or directories such as `README.de-DE.md` and `docs/de-DE/`.
 
-## What This Repository Contains
+## Areas
 
-- A guarded PowerShell script for querying, applying, restoring, and purging local PITR settings.
-- Non-invasive Pester tests that do not modify the registry, Task Scheduler, VSS, or PITR.
-- A German investigation article and a publication-oriented German blog draft.
-- Read-only and reversible research scripts documenting the paths that were evaluated.
-- Architecture diagrams and their editable HTML/CSS source.
+| Platform | Area | Status |
+|---|---|---|
+| Windows | [Point-in-Time Restore](windows/pitr/) | Active lab investigation |
+| Windows | [Intune Remediations](windows/intune/remediations/) | Structure prepared |
+| Windows | [Windows 365](windows/windows-365/) | Structure prepared |
+| macOS | [Intune Remediations](macos/intune/remediations/) | Structure prepared |
+| Shared | [Cross-platform material](shared/) | Structure prepared |
 
-## Validated Environment
-
-The findings are a point-in-time observation from October 1, 2026:
-
-- Windows build family: `26100`
-- Windows Configuration Designer / ICD: `10.0.26100.9457`
-- Pester: `6.1.0`
-
-Paths, registry names, CLSIDs, task behavior, and priority levels may change in any Windows update.
-
-## Quick Start
-
-Open an elevated PowerShell session:
-
-```powershell
-Set-Location .\scripts
-
-# Inspect current UX/CSP, task, and VSS state
-.\Set-PITR-LocalHack.ps1 -Mode Query
-
-# Apply managed CSP-priority values in a lab
-.\Set-PITR-LocalHack.ps1 `
-    -Mode Apply `
-    -Managed `
-    -MaxDiskUsageMB 30720 `
-    -RestorePointFrequencyMinutes 1440 `
-    -RestorePointRetentionMinutes 4320 `
-    -ForceTaskRun `
-    -Confirm:$false
-
-# Restore the saved managed baseline
-.\Set-PITR-LocalHack.ps1 -Mode Restore -Managed -Confirm:$false
-
-# Remove both UX and CSP values without changing task XML or VSS snapshots
-.\Set-PITR-LocalHack.ps1 -Mode Purge -AllSettingLevels -Confirm:$false
-```
-
-Before reducing `MaxDiskUsageMB`, inspect current VSS usage. A lower limit can delete existing shadow copies.
-
-Full command help:
-
-```powershell
-Get-Help .\scripts\Set-PITR-LocalHack.ps1 -Full
-```
-
-## Tests
-
-The test suite is designed to run unelevated and without modifying the real PITR state:
-
-```powershell
-Invoke-Pester .\tests\Set-PITR-LocalHack.Tests.ps1 -Output Detailed
-```
-
-Current result: **18 passed, 0 failed**.
-
-A GitHub Actions workflow for `windows-latest` is included. Enable it only where the private repository is permitted to use GitHub-hosted Windows runners; local Pester remains the required validation path otherwise.
-
-## Repository Layout
+## Repository Model
 
 ```text
-.github/workflows/   Pester CI
-scripts/             Lab script intended for direct use
-tests/               Non-invasive Pester tests
-docs/                Investigation notes, blog draft, and diagrams
-research/            Failed paths and read-only probes retained for context
+windows/
+  pitr/                 Windows PITR investigation, tooling, tests, and docs
+  intune/remediations/  Windows detection and remediation packages
+  windows-365/          Cloud PC and provisioning investigations
+macos/
+  intune/remediations/  macOS detection and remediation packages
+shared/                 Cross-platform conventions and reusable documentation
+.github/workflows/      Optional CI definitions
 ```
 
-Generated backups, logs, provisioning packages, and machine-specific output are intentionally excluded from Git.
+Each topic owns its scripts, tests, research notes, assets, and localized documentation. Generated output, secrets, customer data, logs, and machine-specific backups must never be committed.
 
-## Documentation
+## Language and Localization
 
-- [Technical investigation notes](docs/investigation-de.md)
-- [German blog draft](docs/blog-de.md)
-- [Architecture: CSP and WMI Bridge](docs/assets/01-csp-wmi-architecture.png)
-- [Architecture: PITR configuration model](docs/assets/02-pitr-configuration-model.png)
+- `README.md` and `docs/en-US/` are authoritative.
+- `README.de-DE.md` and `docs/de-DE/` are maintained German translations.
+- Code identifiers, parameters, log schemas, and machine-readable output remain English.
+- User-facing PowerShell text may later use `Import-LocalizedData` with `en-US/*.psd1` and `de-DE/*.psd1` resources.
+- A translation must link back to its canonical English source and state when it was last synchronized.
 
-## Scope and Support
+See [LOCALIZATION.md](LOCALIZATION.md) for the full policy.
 
-This repository does not provide a supported On-Premises management channel for PITR. It documents an experiment and the component model observed on one Windows build family. See [DISCLAIMER.md](DISCLAIMER.md) before running any script.
+## Quality Bar
 
-No Microsoft product roadmap or future GPO support should be inferred from internal names found during the investigation.
+Every executable topic should provide:
+
+- an explicit support and safety boundary,
+- idempotent or reversible behavior where practical,
+- `SupportsShouldProcess` for state-changing PowerShell,
+- CMTrace-compatible logging for Windows management scripts,
+- tests that avoid changing the test host,
+- documented validation scope and known limitations.
+
+## Mirroring
+
+The repository is maintained with separate personal and Microsoft remotes. The personal remote is the long-term source of record; the Microsoft remote is an additional private mirror. The local sync helper pushes personal first so loss of organizational access cannot prevent preservation of the latest work.
+
+## Current Project
+
+The first complete topic is [Windows PITR](windows/pitr/), an unsupported lab investigation into configuring Point-in-Time Restore without an available MDM, WMI Bridge class, or Windows Configuration Designer catalog node.
+
+## Support
+
+Nothing in this repository constitutes a Microsoft support statement, product commitment, or roadmap. Review [DISCLAIMER.md](DISCLAIMER.md) and the topic-specific safety documentation before using any script.
