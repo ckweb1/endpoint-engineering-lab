@@ -70,7 +70,7 @@ Invoke-Pester .\tests\Set-PITR-LocalHack.Tests.ps1 -Output Detailed
 
 Current result: **18 passed, 0 failed**.
 
-GitHub Actions repeats the suite on `windows-latest`.
+A GitHub Actions workflow for `windows-latest` is included. Enable it only where the private repository is permitted to use GitHub-hosted Windows runners; local Pester remains the required validation path otherwise.
 
 ## Repository Layout
 
