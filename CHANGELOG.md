@@ -8,5 +8,6 @@
 - Established English as canonical documentation language and `de-DE` as a maintained translation.
 - Added placeholders and scope definitions for Intune Remediations and Windows 365.
 - Defined personal-first dual-remote synchronization.
+- Added repository-wide Copilot instructions for safely importing and publishing material from other computers.
 
 Topic-specific release history remains with each project, for example [Windows PITR](windows/pitr/CHANGELOG.md).
