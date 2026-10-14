@@ -75,6 +75,10 @@ param(
 )
 
 $ErrorActionPreference = "Stop"
+Import-Module (
+  Join-Path $PSScriptRoot "Sync-IntunePrimaryUserDevices.Helpers.psm1"
+) -Force
+
 $requiredScopes = @(
   "Device.Read.All"
   "DeviceManagementManagedDevices.Read.All"
@@ -97,12 +101,7 @@ function Write-SyncLog {
     [string]$Message
   )
 
-  $line = "{0:yyyy-MM-ddTHH:mm:ss.fffK} [{1}] {2}" -f (
-    Get-Date
-  ), $Level, $Message
-  Add-Content -LiteralPath $LogPath -Value $line -Encoding utf8
-
-  Write-Information $line -InformationAction Continue
+  Write-CMTraceLog -Path $LogPath -Level $Level -Message $Message
 }
 
 function Invoke-GraphCollection {

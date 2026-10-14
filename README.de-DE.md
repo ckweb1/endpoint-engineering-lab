@@ -13,6 +13,7 @@ Die kanonische Dokumentationssprache ist Englisch. Gepflegte Übersetzungen verw
 |---|---|---|
 | Windows | [Point-in-Time Restore](windows/pitr/) | Aktive Lab-Untersuchung |
 | Windows | [Intune Remediations](windows/intune/remediations/) | Aktiv; erstes validiertes Paket verfügbar |
+| Windows | [Intune-Administrationsskripte](windows/intune/scripts/) | Aktiv; Microsoft-Graph-Gerätegruppenhelfer verfügbar |
 | Windows | [Windows 365](windows/windows-365/) | Struktur vorbereitet |
 | macOS | [Intune Remediations](macos/intune/remediations/) | Struktur vorbereitet |
 | Gemeinsam | [Plattformübergreifende Inhalte](shared/) | Struktur vorbereitet |
@@ -53,4 +54,9 @@ Das erste vollständige Thema ist [Windows PITR](windows/pitr/): eine ausdrückl
 
 [IPv4 gegenüber IPv6 bevorzugen](windows/intune/remediations/prefer-ipv4-over-ipv6/) ist das erste produktionsorientierte Intune-Remediations-Paket. Es implementiert die dokumentierte Windows-Präfixrichtlinie mit nicht invasiven Tests sowie ausdrücklichen Neustart- und Rollback-Hinweisen.
 
-Diese Übersetzung basiert auf dem englischen Root-README vom 1. Oktober 2026.
+[Primary-User-Geräte synchronisieren](windows/intune/scripts/sync-primary-user-devices/)
+ist ein additives Microsoft-Graph-Hilfsskript. Es erstellt oder verwendet eine
+statische Entra-ID-Gerätegruppe und fügt Geräte hinzu, deren Intune Primary
+User Mitglied einer konfigurierten Quellgruppe ist.
+
+Diese Übersetzung basiert auf dem englischen Root-README vom 14. Oktober 2026.

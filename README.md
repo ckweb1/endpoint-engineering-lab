@@ -13,6 +13,7 @@ English is the canonical documentation language. Maintained translations use loc
 |---|---|---|
 | Windows | [Point-in-Time Restore](windows/pitr/) | Active lab investigation |
 | Windows | [Intune Remediations](windows/intune/remediations/) | Active; first validated package available |
+| Windows | [Intune administration scripts](windows/intune/scripts/) | Active; Microsoft Graph device-group helper available |
 | Windows | [Windows 365](windows/windows-365/) | Structure prepared |
 | macOS | [Intune Remediations](macos/intune/remediations/) | Structure prepared |
 | Shared | [Cross-platform material](shared/) | Structure prepared |
@@ -24,6 +25,7 @@ English is the canonical documentation language. Maintained translations use loc
 windows/
   pitr/                 Windows PITR investigation, tooling, tests, and docs
   intune/remediations/  Windows detection and remediation packages
+  intune/scripts/       Microsoft Graph and Intune administration helpers
   windows-365/          Cloud PC and provisioning investigations
 macos/
   intune/remediations/  macOS detection and remediation packages
@@ -79,6 +81,11 @@ Use [Import Scripts From Another Computer](docs/en-US/import-from-private-comput
 The first complete topic is [Windows PITR](windows/pitr/), an unsupported lab investigation into configuring Point-in-Time Restore without an available MDM, WMI Bridge class, or Windows Configuration Designer catalog node.
 
 [Prefer IPv4 over IPv6](windows/intune/remediations/prefer-ipv4-over-ipv6/) is the first production-oriented Intune Remediations package. It implements the documented Windows prefix-policy preference with non-invasive tests and explicit restart and rollback guidance.
+
+[Synchronize primary-user devices](windows/intune/scripts/sync-primary-user-devices/)
+is an additive Microsoft Graph helper that creates or reuses a static Entra ID
+device group and adds devices whose Intune primary users belong to a configured
+source group.
 
 ## Support
 

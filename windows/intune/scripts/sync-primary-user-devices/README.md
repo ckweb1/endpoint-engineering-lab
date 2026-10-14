@@ -46,6 +46,9 @@ resolved users and devices are correct.
 
 Use `-UseDeviceCode` on a host without a suitable interactive browser.
 
+Logs use the CMTrace format and can be opened directly with CMTrace-compatible
+viewers.
+
 Add `-RequireIntuneLicense` when source users without an effective Intune
 service plan must be excluded. The script does not use the broad
 `assignedLicenses/$count ne 0` test because that only proves that some license
@@ -68,3 +71,16 @@ for the user.
 For unattended operation, replace delegated sign-in with a reviewed
 certificate-based app registration or managed identity rather than storing a
 client secret in the script.
+
+## Validation
+
+The non-invasive Pester tests parse the script, verify its additive safety
+boundary, and validate CMTrace formatting without connecting to Microsoft
+Graph:
+
+```powershell
+Invoke-Pester .\tests -Output Detailed
+```
+
+A live tenant run is intentionally not part of the test suite. Always perform
+the first tenant-specific run with `-WhatIf`.
