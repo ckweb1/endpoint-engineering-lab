@@ -33,6 +33,7 @@ jobs:
             './windows/pitr/tests'
             './windows/intune/remediations/prefer-ipv4-over-ipv6/tests'
             './windows/intune/remediations/auto-accept-sso-permission/tests'
+            './windows/intune/scripts/sync-primary-user-devices/tests'
           )
           $configuration.Run.Exit = $true
           $configuration.Output.Verbosity = 'Detailed'

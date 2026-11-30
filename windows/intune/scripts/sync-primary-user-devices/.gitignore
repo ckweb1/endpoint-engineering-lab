@@ -1,1 +1,7 @@
 *.log
+*.extension-attributes.jsonl
+*.groups.jsonl
+*.state.json
+*.state.json.previous
+*.state.json.lock
+*.state.json.*.tmp

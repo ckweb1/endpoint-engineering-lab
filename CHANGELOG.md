@@ -1,7 +1,28 @@
 # Repository Changelog
 
+## 2026-12-01
+
+- Fixed explicit managed-device selection in additive mode by completing identity
+  resolution before validating selection or creating the target group.
+  Added regression coverage for valid and ineligible selections.
+
 ## 2026-11-30
 
+- Verified group deletion using the exact resource's HTTP 404 response instead
+  of assuming a filtered collection returns an empty result.
+- Accepted existing SDK delegated access-token sessions with required identity
+  metadata/scopes, without reconnecting or permitting unattended delegated use.
+- Added opt-in owned lifecycle reconciliation, exact managed-device selection,
+  guarded attribute updates/null clearing, primary-user projection, static
+  status and per-device groups, stable-ID renaming, and created-group deletion.
+  Added locked persistent state, mutation journals/removal limits, certificate
+  and managed-identity unattended modes, and mocked lifecycle tests/examples.
+- Added opt-in extensionAttribute1-15 marking to primary-user device grouping:
+  fixed values, linked Autopilot group tags or exact tag mappings. Preserved
+  group-only operation, rejected occupied attributes, and added mocked
+  preview/concurrency/readback tests and backup/rollback guidance.
+- Fixed source-group URL interpolation exposed by the new offline execution
+  tests; included the primary-user tests in CI.
 - Imported owner-approved Cloud PKI leaf revocation and published S/MIME
   certificate cleanup, Autopilot PAW tagging and AutoAcceptSsoPermission samples.
 - Preserved their offline tests, added package safety/rollback documentation and

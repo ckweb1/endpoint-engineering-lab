@@ -61,8 +61,36 @@ function Write-CMTraceLog {
     -Level $Level `
     -Message $Message `
     -Component $Component
-  Add-Content -LiteralPath $Path -Value $line -Encoding utf8
+  Add-Content -LiteralPath $Path -Value $line -Encoding utf8 -WhatIf:$false
   Write-Information $line -InformationAction Continue
 }
 
-Export-ModuleMember -Function Format-CMTraceLogLine, Write-CMTraceLog
+function Get-SyncDeviceAttributeState {
+  [CmdletBinding()]
+  param(
+    [Parameter(Mandatory)][System.Collections.IDictionary]$Device,
+    [Parameter(Mandatory)][guid]$ObjectId,
+    [Parameter(Mandatory)][guid]$DeviceId
+  )
+
+  if ([guid]$Device.id -ne $ObjectId -or [guid]$Device.deviceId -ne $DeviceId) {
+    throw "Entra object ID/deviceId changed or mismatched."
+  }
+  if (-not $Device.Contains("extensionAttributes")) {
+    throw "Graph omitted extensionAttributes; refusing to assume an empty value."
+  }
+  $attributes = $Device.extensionAttributes
+  if ($null -ne $attributes -and $attributes -isnot [System.Collections.IDictionary]) {
+    throw "Unexpected extensionAttributes representation."
+  }
+  $result = @{}
+  foreach ($number in 1..15) {
+    $key = "extensionAttribute$number"
+    $value = if ($null -ne $attributes -and $attributes.Contains($key)) { $attributes[$key] } else { $null }
+    if ($null -ne $value -and $value -isnot [string]) { throw "Non-string $key value." }
+    $result[$key] = $value
+  }
+  return $result
+}
+
+Export-ModuleMember -Function Format-CMTraceLogLine, Write-CMTraceLog, Get-SyncDeviceAttributeState
