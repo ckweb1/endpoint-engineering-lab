@@ -87,6 +87,14 @@ is an additive Microsoft Graph helper that creates or reuses a static Entra ID
 device group and adds devices whose Intune primary users belong to a configured
 source group.
 
+The [administration scripts](windows/intune/scripts/) also include unsupported,
+offline-tested [Cloud PKI certificate operations](windows/intune/scripts/cloud-pki-certificates/)
+and [Autopilot PAW tagging](windows/intune/scripts/autopilot-paw-extension-attribute/).
+The [Auto-accept SSO permission pair](windows/intune/remediations/auto-accept-sso-permission/)
+is a separate offline-tested sample, not a validated production consent baseline.
+Each topic documents prerequisites, side effects, recovery and remaining live
+validation requirements.
+
 ## Support
 
 Nothing in this repository constitutes a Microsoft support statement, product commitment, or roadmap. Review [DISCLAIMER.md](DISCLAIMER.md) and the topic-specific safety documentation before using any script.

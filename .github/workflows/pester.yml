@@ -32,7 +32,23 @@ jobs:
           $configuration.Run.Path = @(
             './windows/pitr/tests'
             './windows/intune/remediations/prefer-ipv4-over-ipv6/tests'
+            './windows/intune/remediations/auto-accept-sso-permission/tests'
           )
           $configuration.Run.Exit = $true
           $configuration.Output.Verbosity = 'Detailed'
           Invoke-Pester -Configuration $configuration
+
+      - name: Run imported offline administration tests
+        shell: pwsh
+        run: |
+          $tests = @(
+            '.\windows\intune\scripts\cloud-pki-certificates\tests\Test-RevokeCloudPkiLeafCertificates.ps1'
+            '.\windows\intune\scripts\cloud-pki-certificates\tests\Test-ClearCloudPkiPublishedCertificates.ps1'
+            '.\windows\intune\scripts\autopilot-paw-extension-attribute\tests\Test-SetAutopilotPawExtensionAttribute.ps1'
+          )
+          foreach ($hostName in @('pwsh', 'powershell.exe')) {
+            foreach ($test in $tests) {
+              & $hostName -NoProfile -File $test
+              if ($LASTEXITCODE -ne 0) { throw "$hostName failed: $test" }
+            }
+          }

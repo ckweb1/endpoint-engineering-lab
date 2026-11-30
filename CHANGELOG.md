@@ -1,5 +1,13 @@
 # Repository Changelog
 
+## 2026-11-30
+
+- Imported owner-approved Cloud PKI leaf revocation and published S/MIME
+  certificate cleanup, Autopilot PAW tagging and AutoAcceptSsoPermission samples.
+- Preserved their offline tests, added package safety/rollback documentation and
+  isolated unsupported samples from production-validation claims.
+- Added `SupportsShouldProcess` and regression cases to the SSO remediation.
+
 ## 2026-10-01
 
 - Renamed the repository to `endpoint-engineering-lab`.
