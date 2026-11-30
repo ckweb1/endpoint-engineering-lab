@@ -1,6 +1,8 @@
 # Windows Intune Remediations
 
-This area is reserved for production-quality Windows Intune Remediation packages.
+This area contains paired Windows Intune Remediation packages. Each package
+states its validation and support boundary; offline-tested samples must not be
+treated as an approved production baseline.
 
 ## Package Layout
 
@@ -27,3 +29,9 @@ remediation-name/
 | Package | Purpose | Tests |
 |---|---|---:|
 | [Prefer IPv4 over IPv6](prefer-ipv4-over-ipv6/) | Enforces the documented `DisabledComponents` value `0x20` without disabling IPv6 | 15 |
+
+## Unsupported, offline-tested samples
+
+- [Auto-accept SSO permission](auto-accept-sso-permission/) - enforces the requested
+  DWORD/type with CMTrace logging, readback and remediation preview. Actual
+  Windows SSO behavior and deployment remain subject to lab validation.
