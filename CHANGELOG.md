@@ -2,6 +2,12 @@
 
 ## 2026-12-01
 
+- Added the owner-approved HotPatchTableSize lab workaround with CMTrace logging,
+  explicit admin/SYSTEM checks, pre-change backup, preview and 49 mocked tests
+  in each PowerShell host. Live validation covers the already-compliant path
+  only; actual write/rollback and app recovery remain unverified.
+- Reworked the remediation catalog to distinguish support intent from validation
+  evidence, with direct package links and deployment/rollback boundaries.
 - Fixed explicit managed-device selection in additive mode by completing identity
   resolution before validating selection or creating the target group.
   Added regression coverage for valid and ineligible selections.
