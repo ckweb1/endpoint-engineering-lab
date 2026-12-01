@@ -12,7 +12,7 @@ English is the canonical documentation language. Maintained translations use loc
 | Platform | Area | Status |
 |---|---|---|
 | Windows | [Point-in-Time Restore](windows/pitr/) | Active lab investigation |
-| Windows | [Intune Remediations](windows/intune/remediations/) | Active; first validated package available |
+| Windows | [Intune Remediations](windows/intune/remediations/) | Package catalog with separate support and validation boundaries |
 | Windows | [Intune administration scripts](windows/intune/scripts/) | Active; Microsoft Graph device-group helper available |
 | Windows | [Windows 365](windows/windows-365/) | Structure prepared |
 | macOS | [Intune Remediations](macos/intune/remediations/) | Structure prepared |
@@ -94,6 +94,13 @@ The [Auto-accept SSO permission pair](windows/intune/remediations/auto-accept-ss
 is a separate offline-tested sample, not a validated production consent baseline.
 Each topic documents prerequisites, side effects, recovery and remaining live
 validation requirements.
+
+The [HotPatchTableSize workaround](windows/intune/remediations/hotpatch-table-size/)
+is an unsupported KB5132043 lab package tested on PowerShell 5.1/7. Its live
+already-compliant path was verified; live writes/rollback, post-restart app
+recovery and Intune deployment remain unverified. The
+[remediation catalog](windows/intune/remediations/#package-catalog) makes these
+differences visible before selecting a package.
 
 ## Support
 

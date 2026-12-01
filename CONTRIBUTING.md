@@ -22,6 +22,11 @@ Invoke-Pester .\windows\intune\remediations\prefer-ipv4-over-ipv6\tests -Output 
 
 All tests must pass without elevation and without changing the host PITR state.
 
+For the [HotPatchTableSize package](windows/intune/remediations/hotpatch-table-size/),
+run its `tests` directory in both 64-bit Windows PowerShell 5.1 and PowerShell 7,
+and lint the topic-root scripts with its PSScriptAnalyzer settings. The dedicated
+CI matrix covers these hosts without running a real remediation.
+
 ## Commit Scope
 
 Prefer small commits that separate:

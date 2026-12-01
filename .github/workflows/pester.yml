@@ -53,3 +53,53 @@ jobs:
               if ($LASTEXITCODE -ne 0) { throw "$hostName failed: $test" }
             }
           }
+
+  hotpatch:
+    name: HotPatch (${{ matrix.shell }})
+    runs-on: windows-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        shell: [powershell, pwsh]
+    defaults:
+      run:
+        shell: ${{ matrix.shell }}
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Install validation modules
+        run: |
+          $ErrorActionPreference = 'Stop'
+          Install-Module Pester -RequiredVersion 6.1.0 -Scope CurrentUser -Force
+          Install-Module PSScriptAnalyzer -RequiredVersion 1.25.0 -Scope CurrentUser -Force
+
+      - name: Lint HotPatch entrypoints
+        run: |
+          $ErrorActionPreference = 'Stop'
+          Import-Module PSScriptAnalyzer -RequiredVersion 1.25.0
+          $topic = '.\windows\intune\remediations\hotpatch-table-size'
+          $findings = @(Get-ChildItem "$topic\*.ps1" | ForEach-Object {
+            Invoke-ScriptAnalyzer -Path $_.FullName -Settings "$topic\PSScriptAnalyzerSettings.psd1"
+          })
+          $findings | Format-Table -AutoSize
+          if ($findings.Count) { throw 'HotPatch analyzer findings' }
+
+      - name: Run mocked HotPatch tests
+        run: |
+          $ErrorActionPreference = 'Stop'
+          Import-Module Pester -RequiredVersion 6.1.0
+          $configuration = New-PesterConfiguration
+          $configuration.Run.Path = '.\windows\intune\remediations\hotpatch-table-size\tests'
+          $configuration.Run.Exit = $true
+          $configuration.Output.Verbosity = 'Detailed'
+          $configuration.TestResult.Enabled = $true
+          $configuration.TestResult.OutputPath = Join-Path $env:RUNNER_TEMP 'hotpatch-${{ matrix.shell }}.xml'
+          Invoke-Pester -Configuration $configuration
+
+      - name: Upload HotPatch test results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: hotpatch-${{ matrix.shell }}
+          path: ${{ runner.temp }}\hotpatch-${{ matrix.shell }}.xml
