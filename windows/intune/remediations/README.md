@@ -35,7 +35,7 @@ these scripts. Passing mocked tests is not production deployment approval.
 | Package | Purpose | Support intent | Validation evidence / remaining boundary |
 |---|---|---|---|
 | [Prefer IPv4 over IPv6](prefer-ipv4-over-ipv6/) | Prefer IPv4 through `DisabledComponents = 0x20`, without disabling IPv6 | Production-oriented sample; repository disclaimer applies | Non-invasive Pester tests; follow topic restart/rollback guidance and validate your environment |
-| [Auto-accept SSO permission](auto-accept-sso-permission/) | Enforce the requested SSO DWORD/type | Unsupported lab sample | Offline tests; effective Windows SSO/consent behavior and deployment unverified |
+| [Auto-accept SSO permission](auto-accept-sso-permission/) | Deploy Microsoft's documented SSO consent policy | Production-oriented sample using a supported Windows policy; see topic applicability | Offline tests; effective Windows SSO/consent behavior and deployment unverified |
 | [HotPatchTableSize](hotpatch-table-size/) | Temporary KB5132043 workaround, REG_DWORD >= `0x2000` | Unsupported lab workaround | 49 tests in each PowerShell host; live no-change path verified; live writes/rollback, app recovery and Intune deployment unverified |
 
 ## Using a package

@@ -91,7 +91,8 @@ The [administration scripts](windows/intune/scripts/) also include unsupported,
 offline-tested [Cloud PKI certificate operations](windows/intune/scripts/cloud-pki-certificates/)
 and [Autopilot PAW tagging](windows/intune/scripts/autopilot-paw-extension-attribute/).
 The [Auto-accept SSO permission pair](windows/intune/remediations/auto-accept-sso-permission/)
-is a separate offline-tested sample, not a validated production consent baseline.
+is a production-oriented sample implementing Microsoft's documented, supported
+Windows policy. Its scripts have offline tests; live deployment remains unverified.
 Each topic documents prerequisites, side effects, recovery and remaining live
 validation requirements.
 

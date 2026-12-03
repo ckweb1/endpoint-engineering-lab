@@ -1,9 +1,9 @@
 # Auto-accept SSO permission
 
-> **Unsupported, offline-tested sample; not an approved production baseline.**
-> This intentionally changes SSO consent behavior. Validate the applicable
-> Windows product policy, OS support and organizational consent requirements
-> before assigning it. Writing a registry value is not proof of effective SSO.
+This pair deploys Microsoft's supported
+[Admin control for SSO prompts](https://learn.microsoft.com/en-us/entra/identity/devices/sso-admin-control)
+registry policy. The policy can also be deployed through Group Policy (GPO),
+Intune/MDM or Configuration Manager.
 
 The pair enforces only
 `HKLM:\SOFTWARE\Policies\Microsoft\Windows\AAD\AutoAcceptSsoPermission`
@@ -17,7 +17,10 @@ as **REG_DWORD = 1**. Other values are not changed.
 
 ## Prerequisites and Intune settings
 
-- Windows, 64-bit Windows PowerShell 5.1 or PowerShell 7.
+- Managed Windows 11, version 24H2 or 25H2, with the July 2026 security update
+  (KB5101650) or a later cumulative update, and Microsoft Entra ID accounts.
+  The policy does not apply to personal Microsoft accounts or unmanaged devices.
+- Execution host: 64-bit Windows PowerShell 5.1 or PowerShell 7.
 - Run remediation as **SYSTEM** or another authorized account with the necessary
   HKLM rights; local interactive tests of real writes require those rights.
 - In Intune Remediations, **Run this script using the logged-on credentials: No**;
