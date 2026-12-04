@@ -4,6 +4,10 @@ Reviewed Windows and Microsoft Graph administration helpers belong here.
 
 ## Available topics
 
+- [Commercial Windows 10 ESU](windows10-esu/) - Intune Win32 installation and
+  exact-activation-ID detection, using a private MAK file, guarded CIM calls and
+  CMTrace logs. Offline-tested sample implementing documented Windows licensing;
+  live activation and Intune delivery require pilot validation.
 - [Synchronize primary-user devices](sync-primary-user-devices/) - reads users
   from a source Entra ID group, resolves their Intune primary-user devices, and
   additively places the corresponding Entra device objects in a static security
