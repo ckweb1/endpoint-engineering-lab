@@ -18,6 +18,10 @@ non-invasive validation.
 
 ## Unsupported, offline-tested samples
 
+- [Microsoft 365 Apps activation troubleshooting](m365-activation/) - interactive
+  user-context diagnostics and reversible identity-cache reset/restore, with
+  guarded process termination. Not an unattended Intune remediation; live Office
+  update and activation recovery remain unverified.
 - [Cloud PKI certificates](cloud-pki-certificates/) - independent leaf revocation
   and authoritative-directory cleanup, with irreversible-operation warnings.
 - [Autopilot PAW marker](autopilot-paw-extension-attribute/) - exact group-tag
