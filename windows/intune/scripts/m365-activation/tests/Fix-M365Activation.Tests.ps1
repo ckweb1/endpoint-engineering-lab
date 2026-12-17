@@ -1,24 +1,6 @@
 BeforeAll {
     $script:RenameItemCommand = Get-Command -Name Rename-Item -CommandType Cmdlet
-    $scriptPath = Join-Path (Split-Path -Parent $PSScriptRoot) 'Fix-M365Activation.ps1'
-    $tokens = $null
-    $parseErrors = $null
-    $ast = [System.Management.Automation.Language.Parser]::ParseFile(
-        $scriptPath, [ref]$tokens, [ref]$parseErrors
-    )
-    if ($parseErrors.Count -gt 0) { throw ($parseErrors.Message -join [Environment]::NewLine) }
-
-    # Never load the entry point, user context discovery or native diagnostics.
-    foreach ($statement in $ast.EndBlock.Statements) {
-        if ($statement -is [System.Management.Automation.Language.AssignmentStatementAst] -and
-            $statement.Left -is [System.Management.Automation.Language.VariableExpressionAst] -and
-            $statement.Left.VariablePath.UserPath -in @('FixedBuilds', 'OfficeProcesses', 'Channels', 'CacheFolders')) {
-            . ([scriptblock]::Create($statement.Extent.Text))
-        }
-        if ($statement -is [System.Management.Automation.Language.FunctionDefinitionAst]) {
-            . ([scriptblock]::Create($statement.Extent.Text))
-        }
-    }
+    . (Join-Path (Split-Path -Parent $PSScriptRoot) 'M365Activation.Common.ps1')
 }
 
 Describe 'Office activation build classification' {
