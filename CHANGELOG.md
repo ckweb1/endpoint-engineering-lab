@@ -1,5 +1,15 @@
 # Repository Changelog
 
+## 2026-12-17
+
+- Added a manual Microsoft 365 Apps activation troubleshooting sample with
+  current-user/session process checks, explicit failure handling, reversible
+  cache operations and CMTrace logging. Added non-invasive Pester tests and
+  PowerShell 5.1/7 CI; live repair and activation recovery remain unverified.
+- Added local preparation for one-time user-context Win32/on-demand Remediations
+  deployment with standalone exports, shared completion state and no forced
+  application closure. Actual Intune delivery remains unverified.
+
 ## 2026-12-01
 
 - Added the owner-approved HotPatchTableSize lab workaround with CMTrace logging,
